@@ -6,7 +6,7 @@ live-stream-thief只是简单的把播放链接从网页中剥离出来，直接
 <video
 		src="https://github.com/user-attachments/assets/ad3d3dde-2c26-4da6-82a3-66d64aa685c6"
 		controls
-		poster="https://github.com/jsycdut/photos/blob/master/cr7.png?raw=true"
+		poster="https://github.com/user-attachments/assets/4775967c-9e54-433a-b26e-171f909ee815"
 		width="100%"
 		height="100%"
 />
