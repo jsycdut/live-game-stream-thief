@@ -2,7 +2,7 @@ import re
 import requests
 from bs4 import BeautifulSoup
 from bs4.element import NavigableString
-from game_meta_info import Game
+from live_stream_thief.game_meta_info import Game
 
 GAME_RELEASE_PAGE = "https://istreameast.cx/"
 
@@ -13,7 +13,6 @@ HEADERS = {
 
 
 def soup_for_url(url: str) -> BeautifulSoup:
-    """获取BeautifulSoup，用于抓取页面信息"""
     response = requests.get(url, headers=HEADERS)
     response.encoding = "utf8"
     return BeautifulSoup(response.content, "html.parser")
@@ -42,7 +41,6 @@ def parse_game_list() -> list[Game]:
         if not (title_tag and league_tag and status_tag):
             continue
 
-        # event-league 的直接文本（排除子 span）即为赛事类别，如 "MLB"
         category = "".join(
             t for t in league_tag.children if isinstance(t, NavigableString)
         ).strip()
