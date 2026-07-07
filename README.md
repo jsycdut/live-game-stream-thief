@@ -1,5 +1,14 @@
 # live-stream-thief
 - [中文用户请看这里](./README-CN.md)
+
+<video
+		src="https://github.com/user-attachments/assets/ad3d3dde-2c26-4da6-82a3-66d64aa685c6"
+		controls
+		poster="https://github.com/jsycdut/photos/blob/master/cr7.png?raw=true"
+		width="100%"
+		height="100%"
+/>
+
 [StreamEast](https://streameaste.cc/) is great，it provides NBA, MLB，F1 and so many other games with high quality livestream watch experience, but too many ads in it!!! Every time I click the live stream page, like fullscreen, volumes up and down, it bumps to a new ads page before it really works, which really really drives me mad.
 
 this project is simple, it extracts the pure working livestream url from the ads-surronded original web page.

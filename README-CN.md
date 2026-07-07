@@ -3,6 +3,13 @@
 
 live-stream-thief只是简单的把播放链接从网页中剥离出来，直接去到单纯的播放页，少受一点广告的折磨（并非一条广告都没有，但是比起streameast而言我只能说是几乎没有了）
 
+<video
+		src="https://github.com/user-attachments/assets/ad3d3dde-2c26-4da6-82a3-66d64aa685c6"
+		controls
+		poster="https://github.com/user-attachments/assets/4775967c-9e54-433a-b26e-171f909ee815"
+		width="100%"
+		height="100%"
+/>
 # 用法
 你需要[uv](https://docs.astral.sh/uv/)来运行这个项目。
 ```bash
