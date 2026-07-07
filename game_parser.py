@@ -1,61 +1,67 @@
+import re
 import requests
-import base64
 from bs4 import BeautifulSoup
+from bs4.element import NavigableString
 from game_meta_info import Game
 
-GAME_RELEASE_PAGE = "https://streameaste.cc/"
+GAME_RELEASE_PAGE = "https://istreameast.cx/"
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
 
 def soup_for_url(url: str) -> BeautifulSoup:
     """获取BeautifulSoup，用于抓取页面信息"""
-    response = requests.get(url)
+    response = requests.get(url, headers=HEADERS)
     response.encoding = "utf8"
-    content = response.content
-    soup = BeautifulSoup(content, "html.parser")
-    return soup
+    return BeautifulSoup(response.content, "html.parser")
 
 
 def parse_game_list() -> list[Game]:
     """从streameast主站，获取到当日比赛列表信息"""
     soup = soup_for_url(GAME_RELEASE_PAGE)
-    match_list = soup.find("div", class_="match-list")
-    if match_list is None:
+    events_list = soup.find("div", class_="events-list")
+    if events_list is None:
         raise ValueError(
-            f'比赛发布页{GAME_RELEASE_PAGE}中没有<div class="match-list"属性'
+            f'比赛发布页 {GAME_RELEASE_PAGE} 中没有 <div class="events-list">'
         )
-    matches = match_list.find_all("a")
-    if match_list is None:
-        raise ValueError("比赛列表中没有可供跳转的a标签")
+
     games = []
-    for match in matches:
-        link = match.get("href")
-        cat_tag = match.find("span", class_="match-cat")
-        match_title_tag = match.find("span", class_="match-title-text")
-        status_tag = match.find("span", class_="badge")
-        if cat_tag and link and match_title_tag and status_tag:
-            game = Game(
-                cat_tag.text,
-                match_title_tag.text,
-                status_tag.text,
-                # link是域名之后的路径，要拼接一下域名才能工作
-                GAME_RELEASE_PAGE + str(link),
-            )
-            games.append(game)
+    for card in events_list.find_all("div", class_="event-card"):
+        onclick = str(card.get("onclick", ""))
+        path_match = re.search(r"href='(/[^']+)'", onclick)
+        if not path_match:
+            continue
+
+        title_tag = card.find("div", class_="event-title")
+        league_tag = card.find("div", class_="event-league")
+        status_tag = card.find("span", class_="event-status")
+
+        if not (title_tag and league_tag and status_tag):
+            continue
+
+        # event-league 的直接文本（排除子 span）即为赛事类别，如 "MLB"
+        category = "".join(
+            t for t in league_tag.children if isinstance(t, NavigableString)
+        ).strip()
+        link = "https://istreameast.cx" + path_match.group(1)
+        games.append(
+            Game(category, title_tag.text.strip(), status_tag.text.strip(), link)
+        )
+
     return games
 
 
 def parse_livestream_sources(game_play_url: str) -> list[str]:
     """从比赛播放页中，提取出直播源列表url信息，一场比赛一般有好几个可替换直播源"""
     soup = soup_for_url(game_play_url)
-    sources_grid = soup.find("div", class_="sources-grid")
-    if sources_grid is None:
-        # html中解析不到播放源列表信息
+    servers_list = soup.find("div", class_="servers-list")
+    if servers_list is None:
         return []
-    sources = sources_grid.find_all("button", class_="source-btn")
-    result: list[str] = []
-    for source in sources:
-        # 播放源url在原始html中是一个base64编码后的字符串，需要解析下
-        source_tag = source.get("data-s")
-        readable_url = base64.b64decode(str(source_tag)).decode("utf-8")
-        result.append(readable_url)
-    return result
+    return [
+        str(btn.get("data-src"))
+        for btn in servers_list.find_all("button", class_="server-btn")
+        if btn.get("data-src")
+    ]
