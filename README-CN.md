@@ -48,3 +48,6 @@ source4 ==> https://embedsports.top/embed/echo/minnesota-twins-vs-kansas-city-ro
 ------------
 MLB Chicago Cubs vs Athletics LIVE
 ```
+* 其他可以看体育直播的地方
+- [vip row](https://www.viprow.co/)
+- [stream2watch](https://stream2watch.tv/basketball/)
