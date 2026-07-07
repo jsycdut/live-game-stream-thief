@@ -11,49 +11,56 @@ live-stream-thief只是简单的把播放链接从网页中剥离出来，直接
 		height="100%"
 />
 # 用法
-你需要[uv](https://docs.astral.sh/uv/)来运行这个项目。
+你需要[uv](https://docs.astral.sh/uv/)来运行这个项目，或者安装可执行包。
 ```bash
-➜  live-stream-thief git:(main) ✗ # 可以指定过滤你想要的比赛类别，比如nba wnba f1 nfl....
-➜  live-stream-thief git:(main) ✗ uv run main.py wnba
-WNBA Indiana Fever vs Atlanta Dream LIVE
-source1 ==> https://embedsports.top/embed/admin/ppv-atlanta-dream-vs-indiana-fever/1
-source2 ==> https://embedsports.top/embed/golf/22864/1
-source3 ==> https://embedsports.top/embed/delta/live_wnba_fever-atlanta-live-streaming-1210764024/1
+➜  ~ 使用uv安装 live-stream-thief
+➜  ~ uv tool install live-stream-thief
+.......
+Installed 1 executable: live-stream-thief
+➜  ~ # 过滤比赛类别, soccer nba f1 wwe ....
+➜  ~ live-stream-thief soccer
+Soccer Lincoln Red Imps vs Inter Club d'Escaldes 12 hours from now
 ------------
-WNBA Minnesota Lynx vs Golden State Valkyries LIVE
-source1 ==> https://embedsports.top/embed/admin/ppv-golden-state-valkyries-vs-minnesota-lynx/1
-source2 ==> https://embedsports.top/embed/golf/22865/1
-source3 ==> https://embedsports.top/embed/delta/live_wnba_lynx-valkyries-live-streaming-1210765023/1
+Soccer Ararat-Armenia vs Riga FC 12 hours from now
 ------------
-➜  live-stream-thief git:(main) ✗ # 或者直接获取所有比赛
-➜  live-stream-thief git:(main) ✗ uv run main.py
-CFL Hamilton Tiger-Cats vs Montreal Alouettes LIVE
+Soccer Kauno Žalgiris vs Drita 12 hours from now
 ------------
-International Friendly Match Czech Republic vs Guatemala LIVE
-source1 ==> https://embedsports.top/embed/admin/ppv-czechia-vs-guatemala/1
-source2 ==> https://embedsports.top/embed/golf/22903/1
-source3 ==> https://embedsports.top/embed/delta/live_int-friendly-games_czechia-guatemala-live-streaming-1337528133/1
-source4 ==> https://embedsports.top/embed/echo/czech-republic-vs-guatemala-football-1542893/1
+Soccer Sabah Baku vs The New Saints 12 hours from now
 ------------
-International Friendly Match Mexico vs Serbia --
-source1 ==> https://embedsports.top/embed/admin/ppv-mexico-vs-serbia/1
-source2 ==> https://embedsports.top/embed/golf/22904/1
-source3 ==> https://embedsports.top/embed/delta/live_int-friendly-games_mexico-serbia-live-streaming-1337529132/1
-source4 ==> https://embedsports.top/embed/echo/mexico-vs-serbia-football-1528284/1
+Soccer Argentina vs Egypt 12 hours from now
+source1 ==> https://embed.st/embed/admin/ppv-argentina-vs-egypt/1
+source2 ==> https://embed.st/embed/admin/ppv-argentina-vs-egypt/3
+source3 ==> https://embed.st/embed/admin/ppv-argentina-vs-egypt/5
+source4 ==> https://embed.st/embed/golf/23585/1
+
+
+➜  ~ # 或者直接看所有可观看比赛
+➜  ~ live-stream-thief 
+WNBA New York Liberty vs Dallas Wings 20 hours from now
+source1 ==> https://embed.st/embed/admin/ppv-dallas-wings-vs-new-york-liberty/1
 ------------
-MLB Atlanta Braves vs Toronto Blue Jays LIVE
-source1 ==> https://embedsports.top/embed/admin/ppv-toronto-blue-jays-vs-atlanta-braves/1
-source2 ==> https://embedsports.top/embed/golf/22871/1
-source3 ==> https://embedsports.top/embed/delta/live_mlb_braves-blue-jays-live-streaming-1309431258/1
-source4 ==> https://embedsports.top/embed/echo/atlanta-braves-vs-toronto-blue-jays-baseball-178948/1
+WNBA Phoenix Mercury vs Chicago Sky 22 hours from now
+source1 ==> https://embed.st/embed/admin/ppv-chicago-sky-vs-phoenix-mercury/1
 ------------
-MLB Minnesota Twins vs Kansas City Royals LIVE
-source1 ==> https://embedsports.top/embed/admin/ppv-kansas-city-royals-vs-minnesota-twins/1
-source2 ==> https://embedsports.top/embed/golf/22872/1
-source3 ==> https://embedsports.top/embed/delta/live_mlb_twins-royals-live-streaming-1309432257/1
-source4 ==> https://embedsports.top/embed/echo/minnesota-twins-vs-kansas-city-royals-baseball-178944/1
+Soccer Víkingur Reykjavík vs Győri ETO 15 hours from now
 ------------
-MLB Chicago Cubs vs Athletics LIVE
+Soccer Switzerland vs Colombia 16 hours from now
+source1 ==> https://embed.st/embed/admin/ppv-switzerland-vs-colombia/1
+source2 ==> https://embed.st/embed/admin/ppv-switzerland-vs-colombia/3
+source3 ==> https://embed.st/embed/admin/ppv-switzerland-vs-colombia/5
+source4 ==> https://embed.st/embed/golf/23586/1
+------------
+MLB Baltimore Orioles vs Chicago Cubs 1 day from now
+source1 ==> https://embed.st/embed/admin/ppv-chicago-cubs-vs-baltimore-orioles/1
+source2 ==> https://embed.st/embed/golf/23621/1
+------------
+MLB Pittsburgh Pirates vs Atlanta Braves 1 day from now
+source1 ==> https://embed.st/embed/admin/ppv-atlanta-braves-vs-pittsburgh-pirates/1
+source2 ==> https://embed.st/embed/golf/23623/1
+------------
+MLB Tampa Bay Rays vs New York Yankees 1 day from now
+source1 ==> https://embed.st/embed/admin/ppv-new-york-yankees-vs-tampa-bay-rays/1
+source2 ==> https://embed.st/embed/golf/23624/1
 ```
 * 其他可以看体育直播的地方
 - [vip row](https://www.viprow.co/)
