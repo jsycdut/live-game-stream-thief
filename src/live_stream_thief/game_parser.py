@@ -1,4 +1,7 @@
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 import requests
 from bs4 import BeautifulSoup
 from bs4.element import NavigableString
@@ -8,7 +11,7 @@ GAME_RELEASE_PAGE = "https://istreameast.cx/"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Language": "zh-CN,zh",
 }
 
 
@@ -36,18 +39,31 @@ def parse_game_list() -> list[Game]:
 
         title_tag = card.find("div", class_="event-title")
         league_tag = card.find("div", class_="event-league")
-        status_tag = card.find("span", class_="event-status")
+        datetime_tag = card.find("div", class_="event-datetime")
 
-        if not (title_tag and league_tag and status_tag):
+        if not (title_tag and league_tag and datetime_tag):
             continue
 
         category = "".join(
             t for t in league_tag.children if isinstance(t, NavigableString)
         ).strip()
+
+        # 从 data-start-ts（Unix 时间戳）或 event-datetime 文本中获取时间
+        start_ts = card.get("data-start-ts")
+        if start_ts is not None and isinstance(start_ts, str):
+            dt = datetime.fromtimestamp(int(start_ts))
+            status = dt.strftime("%Y/%m/%d, %I:%M %p")
+        else:
+            raw = datetime_tag.text.strip()
+            after_weekday = raw.split(", ", 1)[1]  # remove "Tuesday, " prefix
+            dt_str = after_weekday.rsplit(" ", 1)[0]  # remove " ET" suffix
+            dt_et = datetime.strptime(dt_str, "%b %d, %Y, %I:%M %p").replace(
+                tzinfo=ZoneInfo("America/New_York")
+            )
+            status = dt_et.astimezone().strftime("%Y/%m/%d, %I:%M %p")
+
         link = "https://istreameast.cx" + path_match.group(1)
-        games.append(
-            Game(category, title_tag.text.strip(), status_tag.text.strip(), link)
-        )
+        games.append(Game(category, title_tag.text.strip(), status, link))
 
     return games
 
