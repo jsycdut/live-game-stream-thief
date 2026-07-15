@@ -9,9 +9,26 @@ from live_stream_thief.game_meta_info import Game
 
 GAME_RELEASE_PAGE = "https://istreameast.cx/"
 
+def _get_accept_language() -> str:
+    """检测系统 locale 并生成对应的 Accept-Language 头"""
+    try:
+        code, _ = locale.getdefaultlocale()
+    except Exception:
+        code = os.environ.get("LANG", "")
+    if not code:
+        return "en-US,en;q=0.9"
+    parts = code.replace("-", "_").split("_")
+    lang = parts[0]
+    if len(parts) >= 2:
+        region = parts[1].split(".")[0].upper()
+    else:
+        region = lang.upper()
+    return f"{lang}-{region},{lang};q=0.9"
+
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-    "Accept-Language": "zh-CN,zh",
+    "Accept-Language": _get_accept_language(),
 }
 
 
