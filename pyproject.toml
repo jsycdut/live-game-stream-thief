@@ -1,6 +1,6 @@
 [project]
 name = "live-stream-thief"
-version = "0.1.0"
+version = "0.1.1"
 description = "Extract clean livestream URLs from istreameast.cx, bypassing ad-heavy pages"
 readme = "README.md"
 requires-python = ">=3.14"
