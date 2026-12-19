@@ -6,24 +6,34 @@ import sys
 from rich.console import Console
 
 from live_stream_thief import service
-from live_stream_thief.client import GAME_RELEASE_PAGE
+from live_stream_thief.providers import available_sites
 from live_stream_thief.render import render_categories, render_games
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="live-stream-thief",
-        description="Extract clean livestream URLs from istreameast.cx",
+        description="Extract clean livestream URLs from sports streaming sites",
     )
     parser.add_argument(
         "category",
         nargs="?",
-        help="Filter by league/category (case-insensitive), e.g. nba, mlb, soccer",
+        help="Filter by category (case-insensitive), e.g. nba, soccer",
     )
     parser.add_argument(
         "--list-categories",
         action="store_true",
-        help="Print leagues present in today's schedule and exit",
+        help="Print categories present in today's schedule and exit",
+    )
+    parser.add_argument(
+        "--list-sites",
+        action="store_true",
+        help="Print supported sites and exit",
+    )
+    parser.add_argument(
+        "--site",
+        choices=available_sites(),
+        help="Only scrape this site (default: all sites)",
     )
     parser.add_argument(
         "--live",
@@ -48,20 +58,23 @@ def main(argv: list[str] | None = None) -> int:
     console = Console(stderr=True)
 
     try:
+        if args.list_sites:
+            out = Console()
+            for site in available_sites():
+                out.print(site)
+            return 0
+
         if args.list_categories:
-            categories = service.list_categories()
+            categories = service.list_categories(site=args.site)
             render_categories(categories, console=Console())
             return 0
 
-        games = service.list_games(args.category)
+        games = service.list_games(args.category, site=args.site)
         if not games:
             if args.category:
                 console.print(f"没有找到类别为 {args.category!r} 的比赛")
             else:
-                console.print(
-                    f"在 {GAME_RELEASE_PAGE} 中没有解析到比赛信息，"
-                    "今日大概率无比赛，打开网页核实下"
-                )
+                console.print("没有解析到比赛信息，今日大概率无比赛，打开网页核实下")
             return 1
 
         items = service.attach_sources(

@@ -36,8 +36,10 @@ def render_games(
     separator = "------------"
     for item in items:
         game = item.game
+        site = f" [dim]{game.site}[/dim]" if game.site else ""
         out.print(
-            f"[bold yellow]{game.category}[/bold yellow] "
+            f"[bold yellow]{game.category}[/bold yellow]"
+            f"{site} "
             f"[bold cyan]{game.title}[/bold cyan] "
             f"[bold white]{game.status_label(now)}[/bold white]"
         )
@@ -58,6 +60,8 @@ def _to_json(
                 "category": game.category,
                 "title": game.title,
                 "link": game.link,
+                "site": game.site,
+                "live": game.live,
                 "start_at": game.start_at.isoformat() if game.start_at else None,
                 "phase": game.phase(now).value,
                 "sources": item.sources,
