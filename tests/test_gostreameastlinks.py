@@ -52,3 +52,8 @@ def test_parse_sources() -> None:
 
 def test_parse_sources_empty() -> None:
     assert PROVIDER.parse_sources("<html><body></body></html>") == []
+
+
+def test_parse_sources_invalid_json() -> None:
+    html = '<div data-player data-source="not-json"></div>'
+    assert PROVIDER.parse_sources(html) == []

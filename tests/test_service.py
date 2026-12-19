@@ -175,6 +175,34 @@ def test_attach_sources_all_sources(monkeypatch) -> None:
     assert len(items[0].sources) == 2
 
 
+def test_attach_sources_live_only_keeps_live_flag(monkeypatch) -> None:
+    now = datetime(2026, 7, 15, 12, 0, tzinfo=ZoneInfo("UTC"))
+    live = Game(
+        "Soccer",
+        "a vs b",
+        f"{GS_URL}/event/1",
+        None,
+        site="gostreameastlinks",
+        live=True,
+    )
+    upcoming = Game(
+        "MLB",
+        "c vs d",
+        f"{SS_URL}/y",
+        now + timedelta(hours=3),
+        site="soccerstreamlinks",
+    )
+    monkeypatch.setattr(
+        service,
+        "fetch_html",
+        lambda url, session=None: _read("gostreameastlinks_detail.html"),
+    )
+
+    items = service.attach_sources([live, upcoming], live_only=True, now=now)
+    assert len(items) == 1
+    assert items[0].game.title == live.title
+
+
 def test_attach_sources_live_only_filters(monkeypatch) -> None:
     now = datetime(2026, 7, 15, 12, 0, tzinfo=ZoneInfo("UTC"))
     live = Game(

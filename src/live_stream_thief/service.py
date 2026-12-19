@@ -122,7 +122,7 @@ def attach_sources(
 
     results: list[GameWithSources] = []
     for game in games:
-        if live_only and game.phase(now) is not Phase.LIVE:
+        if live_only and not game.live and game.phase(now) is not Phase.LIVE:
             continue
         results.append(
             GameWithSources(game=game, sources=sources_by_link.get(game.link, []))
