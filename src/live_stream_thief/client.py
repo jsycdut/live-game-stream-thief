@@ -6,9 +6,6 @@ import os
 import requests
 from bs4 import BeautifulSoup
 
-BASE_URL = "https://istreameast.cx"
-GAME_RELEASE_PAGE = f"{BASE_URL}/"
-
 DEFAULT_TIMEOUT = 20
 
 
