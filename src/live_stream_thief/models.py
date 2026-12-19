@@ -21,6 +21,8 @@ class Game:
     title: str
     link: str
     start_at: datetime | None
+    site: str = ""
+    live: bool = False
 
     def phase(self, now: datetime | None = None) -> Phase:
         if self.start_at is None:
